@@ -1,0 +1,40 @@
+CATALOG_CHECKED_ON = "2026-12-13"
+
+IKEA_BAHRAIN_CATALOG = [
+    {
+        "id": "ikea-bh-lack-side-table-80104268",
+        "name": "LACK side table, black-brown",
+        "category": "decor",
+        "description": "Compact square side table with a shelf.",
+        "price": 5.9,
+        "currency": "BHD",
+        "dimensions": {"width": 55, "depth": 55, "unit": "cm"},
+        "styles": ["minimalist", "contemporary", "warm modern", "scandinavian"],
+        "source_name": "IKEA Bahrain",
+        "source_url": "https://www.ikea.com/bh/en/p/lack-side-table-black-brown-80104268/",
+    },
+    {
+        "id": "ikea-bh-lack-coffee-table-40104294",
+        "name": "LACK coffee table, black-brown",
+        "category": "decor",
+        "description": "Rectangular coffee table with a lower shelf.",
+        "price": 11.9,
+        "currency": "BHD",
+        "dimensions": {"width": 90, "depth": 55, "unit": "cm"},
+        "styles": ["minimalist", "contemporary", "warm modern", "scandinavian"],
+        "source_name": "IKEA Bahrain",
+        "source_url": "https://www.ikea.com/bh/en/p/lack-coffee-table-black-brown-40104294/",
+    },
+    {
+        "id": "ikea-bh-stockholm-coffee-table-70239710",
+        "name": "STOCKHOLM coffee table, walnut veneer",
+        "category": "decor",
+        "description": "Oval walnut-veneer coffee table with a lower shelf.",
+        "price": 119.5,
+        "currency": "BHD",
+        "dimensions": {"width": 180, "depth": 59, "unit": "cm"},
+        "styles": ["mid-century modern", "contemporary", "warm modern", "scandinavian"],
+        "source_name": "IKEA Bahrain",
+        "source_url": "https://www.ikea.com/bh/en/p/stockholm-coffee-table-walnut-veneer-70239710/",
+    },
+]

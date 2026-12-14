@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <title>Room Plan | Hearth &amp; Home</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Hearth and Home room plan home">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span>HEARTH <span class="brand-amp">&amp;</span> HOME</span>
+    </a>
+    <div class="header-links">
+      <a href="/sample">View sample plan</a>
+      <p class="header-note">Your room, thoughtfully reimagined.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR PERSONAL ROOM PLAN</p>
+      <h1 id="page-title">A room that feels like you.</h1>
+      <p class="intro-copy">Explore your design direction, compare ideas, and build a shopping plan that respects your space and budget.</p>
+    </section>
+
+    <p id="data-message" class="notice" role="status" aria-live="polite">
+      Waiting for room details from the design app.
+    </p>
+    <p class="demo-banner">Fictional sample room. Concept photos are IKEA Bahrain styling references, not renders of your room. Catalog prices are a dated snapshot and must be checked with the retailer.</p>
+
+    <section class="panel input-panel" aria-labelledby="room-input-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PERSONALIZE THIS PREVIEW</p>
+          <h2 id="room-input-heading">Tell us about your room</h2>
+          <p class="section-copy">Edit the sample details, apply them to the preview, or ask Groq to create fresh suggestions.</p>
+        </div>
+      </div>
+      <form id="room-form">
+        <fieldset>
+          <legend>Room and estimated size</legend>
+          <label for="input-room-type">Room type</label>
+          <select id="input-room-type" name="room-type">
+            <option value="">Choose a room type</option>
+            <option value="Living room">Living room</option>
+            <option value="Bedroom">Bedroom</option>
+            <option value="Dining room">Dining room</option>
+            <option value="Home office">Home office</option>
+            <option value="Kitchen">Kitchen</option>
+            <option value="Bathroom">Bathroom</option>
+            <option value="Studio apartment">Studio apartment</option>
+            <option value="Other">Other</option>
+          </select>
+          <input id="input-room-type-other" class="detail-other hidden" type="text" maxlength="80" aria-label="Custom room type" placeholder="Describe the room type">
+          <div class="form-grid form-grid-three">
+            <div><label for="input-length">Length</label><input id="input-length" name="length" type="number" min="0.01" step="any"></div>
+            <div><label for="input-width">Width</label><input id="input-width" name="width" type="number" min="0.01" step="any"></div>
+            <div><label for="input-height">Height</label><input id="input-height" name="height" type="number" min="0.01" step="any"></div>
+          </div>
+          <div class="form-grid">
+            <div><label for="input-unit">Measurement unit</label><select id="input-unit" name="unit"><option value="cm">Centimeters</option><option value="m">Meters</option><option value="ft">Feet</option></select></div>
+            <div><label for="input-confidence">Measurement confidence</label><select id="input-confidence" name="confidence"><option value="low">Low — estimate only</option><option value="medium">Medium</option><option value="high">High — measured</option></select></div>
+          </div>
+          <p class="form-help">Leave all three size fields blank if you do not know the measurements. If you enter one, enter all three.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Current room image</legend>
+          <label for="input-photos">Choose up to 3 room images</label>
+          <input id="input-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <p class="form-help">JPEG, PNG, or WebP; up to 4 MB per image. Photos stay in this browser unless you select the explicit AI consent below.</p>
+          <p id="photo-message" role="status" aria-live="polite"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Room details</legend>
+          <div class="form-grid">
+            <div><label for="input-walls">Walls</label><select id="input-walls" name="walls"><option value="">Choose wall finish</option><option>Warm white painted walls</option><option>Cool white painted walls</option><option>Beige painted walls</option><option>Light gray painted walls</option><option>Exposed brick</option><option>Wallpaper</option><option value="Other">Other</option></select><input id="input-walls-other" class="detail-other hidden" type="text" maxlength="160" aria-label="Custom wall finish" placeholder="Describe the walls"></div>
+            <div><label for="input-floor">Floor</label><select id="input-floor" name="floor"><option value="">Choose flooring</option><option>Light oak wood</option><option>Dark wood</option><option>Ceramic tile</option><option>Stone tile</option><option>Terrazzo</option><option>Wall-to-wall carpet</option><option>Other</option></select><input id="input-floor-other" class="detail-other hidden" type="text" maxlength="160" aria-label="Custom flooring" placeholder="Describe the floor"></div>
+            <div><label for="input-windows">Windows</label><select id="input-windows" name="windows"><option value="">Choose window layout</option><option>One window on a long wall</option><option>One window on a short wall</option><option>Two windows on one wall</option><option>Floor-to-ceiling windows</option><option>Skylight</option><option>No windows</option><option>Other</option></select><input id="input-windows-other" class="detail-other hidden" type="text" maxlength="160" aria-label="Custom window layout" placeholder="Describe the windows"></div>
+            <div><label for="input-lighting">Lighting</label><select id="input-lighting" name="lighting"><option value="">Choose lighting</option><option>Single ceiling light</option><option>Recessed ceiling lights</option><option>Pendant light</option><option>Wall sconces</option><option>Floor lamp and ceiling light</option><option>Limited natural and artificial light</option><option>Other</option></select><input id="input-lighting-other" class="detail-other hidden" type="text" maxlength="160" aria-label="Custom lighting" placeholder="Describe the lighting"></div>
+          </div>
+          <label for="input-furniture">Existing furniture</label>
+          <textarea id="input-furniture" name="furniture" rows="2" maxlength="500"></textarea>
+          <label for="input-keep">Items to keep</label>
+          <input id="input-keep" name="keep" type="text" maxlength="300">
+        </fieldset>
+
+        <fieldset>
+          <legend>Style preferences</legend>
+          <p class="form-label">Styles you like</p>
+          <div id="input-styles" class="check-grid" role="group" aria-label="Styles you like">
+            <label class="check-label"><input type="checkbox" value="Warm modern"> Warm modern</label>
+            <label class="check-label"><input type="checkbox" value="Scandinavian"> Scandinavian</label>
+            <label class="check-label"><input type="checkbox" value="Japandi"> Japandi</label>
+            <label class="check-label"><input type="checkbox" value="Mid-century modern"> Mid-century modern</label>
+            <label class="check-label"><input type="checkbox" value="Contemporary"> Contemporary</label>
+            <label class="check-label"><input type="checkbox" value="Minimalist"> Minimalist</label>
+            <label class="check-label"><input type="checkbox" value="Traditional"> Traditional</label>
+            <label class="check-label"><input type="checkbox" value="Coastal"> Coastal</label>
+            <label class="check-label"><input type="checkbox" value="Industrial"> Industrial</label>
+            <label class="check-label"><input type="checkbox" value="Bohemian"> Bohemian</label>
+          </div>
+          <label for="input-styles-other">Other styles you like</label>
+          <input id="input-styles-other" name="styles-other" type="text" maxlength="200" placeholder="Add other styles, separated by commas">
+          <p class="form-label">Styles to avoid</p>
+          <div id="input-avoid" class="check-grid" role="group" aria-label="Styles to avoid">
+            <label class="check-label"><input type="checkbox" value="Warm modern"> Warm modern</label>
+            <label class="check-label"><input type="checkbox" value="Scandinavian"> Scandinavian</label>
+            <label class="check-label"><input type="checkbox" value="Japandi"> Japandi</label>
+            <label class="check-label"><input type="checkbox" value="Mid-century modern"> Mid-century modern</label>
+            <label class="check-label"><input type="checkbox" value="Contemporary"> Contemporary</label>
+            <label class="check-label"><input type="checkbox" value="Minimalist"> Minimalist</label>
+            <label class="check-label"><input type="checkbox" value="Traditional"> Traditional</label>
+            <label class="check-label"><input type="checkbox" value="Coastal"> Coastal</label>
+            <label class="check-label"><input type="checkbox" value="Industrial"> Industrial</label>
+            <label class="check-label"><input type="checkbox" value="Bohemian"> Bohemian</label>
+          </div>
+          <label for="input-avoid-other">Other styles to avoid</label>
+          <input id="input-avoid-other" name="avoid-other" type="text" maxlength="200" placeholder="Add other styles, separated by commas">
+        </fieldset>
+
+        <fieldset>
+          <legend>Household needs</legend>
+          <div class="check-grid">
+            <label class="check-label"><input id="input-kids" name="kids" type="checkbox"> Children use this room</label>
+            <label class="check-label"><input id="input-pets" name="pets" type="checkbox"> Pets use this room</label>
+            <label class="check-label"><input id="input-work" name="work" type="checkbox"> Work from home here</label>
+          </div>
+          <label class="check-label"><input id="input-rental" name="rental" type="checkbox"> I rent or have limits on permanent changes</label>
+          <label for="input-rental-notes">Rental or other restrictions</label>
+          <input id="input-rental-notes" name="rental-notes" type="text" maxlength="200">
+        </fieldset>
+
+        <fieldset>
+          <legend>Region and currency</legend>
+          <div class="form-grid">
+            <div><label for="input-country">Country or region</label><select id="input-country" name="country"><option value="Bahrain">Bahrain</option><option value="Kuwait">Kuwait</option><option value="Oman">Oman</option><option value="Qatar">Qatar</option><option value="Saudi Arabia">Saudi Arabia</option><option value="United Arab Emirates">United Arab Emirates</option><option value="Egypt">Egypt</option><option value="India">India</option><option value="Pakistan">Pakistan</option><option value="Tunisia">Tunisia</option><option value="United Kingdom">United Kingdom</option><option value="United States">United States</option><option value="Canada">Canada</option><option value="Australia">Australia</option><option value="Other">Other</option></select><input id="input-country-other" class="detail-other hidden" type="text" maxlength="80" aria-label="Custom country or region" placeholder="Enter country or region"></div>
+            <div><label for="input-currency">Currency</label><select id="input-currency" name="currency"><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — British Pound</option><option value="TND">TND — Tunisian Dinar</option><option value="BHD">BHD — Bahraini Dinar</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option></select></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Budget (optional for the local preview)</legend>
+          <div class="form-grid">
+            <div><label for="input-budget">Total budget</label><input id="input-budget" name="budget" type="number" min="0" step="any"></div>
+            <div><label for="input-buffer">Delivery and tax reserve</label><select id="input-buffer" name="buffer"><option value="5">5%</option><option value="6">6%</option><option value="7">7%</option><option value="8">8%</option><option value="9">9%</option><option value="10">10%</option></select></div>
+          </div>
+          <p class="form-help">Bahrain catalog matches appear when Bahrain and BHD are selected. Check current prices, measurements, stock, and room clearance before buying.</p>
+        </fieldset>
+        <fieldset class="ai-consent">
+          <legend>Optional AI design suggestions</legend>
+          <label class="check-label"><input id="ai-consent" type="checkbox"> I agree to send my room details and any selected room photos to Groq for AI suggestions. The app does not save them, but the AI provider processes the request under its own terms.</label>
+          <p class="form-help">The app does not save your photo. Groq processes room details and selected photos only when you agree above. Review its terms before sharing sensitive images; verify measurements and clearances yourself.</p>
+        </fieldset>
+        <div class="form-actions">
+          <button type="submit" id="apply-room">Apply room details</button>
+          <button type="submit" id="generate-ai" class="button-secondary">Generate AI suggestions</button>
+          <button id="reset-room" class="button-secondary" type="button">Restore sample details</button>
+          <p id="form-message" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="form-help">Applying details updates the room preview. AI suggestions are optional and require consent; they do not represent professional fit, structural, or safety assessments.</p>
+    </section>
+
+    <nav class="section-nav" aria-label="Room plan sections">
+      <a href="#room-overview">Your room</a>
+      <a href="#design-concepts">Concepts</a>
+      <a href="#shopping-plan">Shopping plan</a>
+      <a href="#layout-notes">Layout</a>
+    </nav>
+
+    <section id="room-overview" class="panel room-panel" aria-labelledby="room-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / THE STARTING POINT</p>
+          <h2 id="room-heading">Your room today</h2>
+        </div>
+        <p id="room-meta" class="meta-line"></p>
+      </div>
+      <div class="room-summary-grid">
+        <div>
+          <h3>Room details</h3>
+          <dl id="room-details" class="detail-list"></dl>
+        </div>
+        <div>
+          <h3 id="strength-heading">What is already working</h3>
+          <ul id="strength-list" class="plain-list"></ul>
+        </div>
+        <div>
+          <h3 id="problem-heading">Opportunities to improve</h3>
+          <ul id="problem-list" class="plain-list"></ul>
+        </div>
+        <div>
+          <h3>Keeping what matters</h3>
+          <ul id="keep-list" class="tag-list"></ul>
+        </div>
+      </div>
+      <section class="photo-section" aria-labelledby="room-images-heading">
+        <h3 id="room-images-heading">Fictional sample room illustration</h3>
+        <div id="room-gallery" class="image-gallery"></div>
+      </section>
+      <p id="assumption-note" class="assumption-note hidden"></p>
+      <section id="ai-assumption-panel" class="assumption-note hidden" aria-labelledby="ai-assumptions-heading">
+        <h3 id="ai-assumptions-heading">AI uncertainty notes — review</h3>
+        <ul id="ai-assumptions-list"></ul>
+      </section>
+    </section>
+
+    <section id="design-concepts" class="panel" aria-labelledby="concept-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / FIND YOUR DIRECTION</p>
+          <h2 id="concept-heading">Design concepts</h2>
+          <p class="section-copy">AI concepts get a fresh room illustration from their palette. It is a visual draft, not a photorealistic render.</p>
+        </div>
+        <span id="concept-count" class="count-pill"></span>
+      </div>
+      <div id="concept-list" class="concept-grid"></div>
+      <div id="selected-concept" class="selected-concept hidden">
+        <div class="selected-heading">
+          <div>
+            <p class="eyebrow">YOUR SELECTED DIRECTION</p>
+            <h3 id="selected-name"></h3>
+            <p id="selected-mood" class="section-copy"></p>
+          </div>
+          <span id="selected-style" class="style-note"></span>
+        </div>
+        <h4>Color palette</h4>
+        <div id="palette" class="palette-row"></div>
+      </div>
+    </section>
+
+    <section id="shopping-plan" class="panel" aria-labelledby="shopping-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / A PLAN THAT ADDS UP</p>
+          <h2 id="shopping-heading">Your shopping plan</h2>
+          <p id="budget-note" class="section-copy"></p>
+        </div>
+        <div class="budget-total">
+          <span>Selected items</span>
+          <strong id="selected-total">—</strong>
+        </div>
+      </div>
+      <div class="budget-layout">
+        <div class="budget-summary">
+          <div class="budget-bar-track" role="img" aria-label="Selected purchase budget usage">
+            <div id="budget-bar" class="budget-bar"></div>
+          </div>
+          <div class="budget-stats">
+            <span id="budget-remaining-label">Remaining</span>
+            <strong id="budget-remaining">—</strong>
+          </div>
+          <p id="budget-status" class="budget-status"></p>
+          <h3>Selected cost by category</h3>
+          <div id="budget-breakdown" class="breakdown-list"></div>
+        </div>
+        <div class="priority-groups">
+          <section aria-labelledby="first-heading">
+            <div class="priority-title"><span class="priority-dot first"></span><h3 id="first-heading">Buy first</h3></div>
+            <div id="products-first" class="product-list"></div>
+          </section>
+          <section aria-labelledby="next-heading">
+            <div class="priority-title"><span class="priority-dot next"></span><h3 id="next-heading">Buy next</h3></div>
+            <div id="products-next" class="product-list"></div>
+          </section>
+          <section aria-labelledby="later-heading">
+            <div class="priority-title"><span class="priority-dot later"></span><h3 id="later-heading">Buy later</h3></div>
+            <div id="products-later" class="product-list"></div>
+          </section>
+        </div>
+      </div>
+      <p id="catalog-note" class="assumption-note hidden"></p>
+    </section>
+
+    <section id="layout-notes" class="panel layout-panel" aria-labelledby="layout-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">04 / MAKE THE MOST OF YOUR SPACE</p>
+          <h2 id="layout-heading">Layout notes</h2>
+        </div>
+        <span id="walkway-badge" class="walkway-badge"></span>
+      </div>
+      <div class="layout-grid">
+        <div>
+          <h3>Focal point</h3>
+          <p id="focal-point" class="layout-copy"></p>
+        </div>
+        <div>
+          <h3>Suggested arrangement</h3>
+          <ul id="layout-list" class="plain-list"></ul>
+        </div>
+        <div>
+          <h3>Room and renter notes</h3>
+          <ul id="household-list" class="plain-list"></ul>
+        </div>
+      </div>
+      <p id="layout-caveat" class="layout-caveat"></p>
+    </section>
+    <footer class="page-footer">
+      <p>Design suggestions are a starting point. Check measurements, product details, delivery costs, and rental rules before purchasing or making changes.</p>
+    </footer>
+  </main>
+</body>
+</html>
